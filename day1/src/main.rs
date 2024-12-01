@@ -3,9 +3,14 @@ use std::fs;
 // Computes the total distance between the two lists
 fn main() {
     let input_lists = load_input();
+
+    // // Example problem lists
+    // let mut list_1: [i32; 6] = [3, 4, 2, 1, 3, 3];
+    // let mut list_2: [i32; 6]  = [4, 3, 5, 3, 9, 3];
+
     let mut list_1 = input_lists.0;
-    list_1.sort();
     let mut list_2 = input_lists.1;
+    list_1.sort();
     list_2.sort();
 
     let mut total_distance: i32 = 0;
@@ -14,6 +19,15 @@ fn main() {
         total_distance += distance;
     }
     println!("Total Distance: {}", total_distance);
+
+
+    //Task 2
+    let mut similarity_score = 0;
+    for number in list_1.iter() {
+        let commonality = list_2.iter().filter(|&n| *n == *number).count();
+        similarity_score += number * commonality as i32;
+    }
+    println!("Similarity Score: {}", similarity_score);
 }
 
 // Parses the input file to two vectors of i32s
