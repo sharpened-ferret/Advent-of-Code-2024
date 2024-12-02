@@ -1,23 +1,29 @@
 use std::fs;
+use itertools::Itertools;
 
 fn main() {
     let input_str = fs::read_to_string("./input").expect("Should read file");
     let input: Vec<&str> = input_str.lines().collect();
 
     let mut num_safe = 0;
+    let mut num_kinda_safe = 0;
     for line in input.iter() {       
         let values: Vec<i32> = line.split(" ")
             .map(|i: &str| i.parse::<i32>().expect("should be valid ints"))
             .collect();
-        if safety_check(values) {
+        if safety_check(&values) {
             num_safe += 1;
+        }
+        if kinda_safety_check(&values) {
+            num_kinda_safe += 1;
         }
     }
     println!("Safe Reports: {}", num_safe);
+    println!("Kinda Safe Reports: {}", num_kinda_safe);
 }
 
-
-fn safety_check(values: Vec<i32>) -> bool {
+// Checks safety of provided values (true=safe, false=unsafe)
+fn safety_check(values: &[i32]) -> bool {
     // Sets the direction of change (increasing / decreasing), assumes increasing to start
     let mut increasing = true;
 
@@ -39,4 +45,23 @@ fn safety_check(values: Vec<i32>) -> bool {
         }
     }
     return true;
+}
+
+// Checks safety of provided values (true=safe, false=unsafe)
+// One bad value will be tolerated without returning false
+fn kinda_safety_check(values: &[i32]) -> bool {
+    if safety_check(values) {
+        return true;
+    } 
+    
+    // Searches for any safe sets of values, within the one-smaller subsets of the provided values
+    let iter = values.into_iter().combinations(values.len()-1);
+    for subset in iter {
+        println!("Subset: {:?}", subset);
+        let tolerated_values: Vec<i32>  = subset.iter().map(|x| **x).collect();
+        if safety_check(&tolerated_values) {
+            return true;
+        }
+    }
+    return false
 }
