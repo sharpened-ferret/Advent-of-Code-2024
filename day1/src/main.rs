@@ -33,7 +33,7 @@ fn main() {
 // Parses the input file to two vectors of i32s
 fn load_input() -> (Vec<i32>, Vec<i32>) {
     let input_str = fs::read_to_string("./input").expect("Should read file");
-    let input: Vec<&str> = input_str.split("\n").collect();
+    let input: Vec<&str> = input_str.lines().collect();
     
     let mut list_1: Vec<i32> = Vec::new();
     let mut list_2: Vec<i32> = Vec::new();
