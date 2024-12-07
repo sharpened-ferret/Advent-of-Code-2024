@@ -51,9 +51,9 @@ fn main() {
         // Rotates the guard if the are about to hit an obstacle
         if map[new_guard_pos.1][new_guard_pos.0] == '#' {
             guard_dir = (
-                // reduction of x*cos270 - y*sin270
+                // reduction of x*cos90 - y*sin90
                 guard_dir.1*-1,
-                // reduction of x*sin270 + y*cos270
+                // reduction of x*sin90 + y*cos90
                 guard_dir.0
             );
         }
